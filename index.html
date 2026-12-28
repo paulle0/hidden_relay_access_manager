@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Hidden Relay Access Manager</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d5d5, #444); --dim: light-dark(#666, #aaa);
+          --bad: light-dark(#b00020, #ff8a8a); --good: light-dark(#1b6e2e, #7bd88f); }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.4rem; }
+  h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  section { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  form, .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  input { flex: 1; min-width: 12rem; font: inherit; padding: .4rem .5rem; box-sizing: border-box; }
+  button { font: inherit; padding: .4rem .9rem; cursor: pointer; }
+  button:disabled { cursor: default; }
+  p { margin: .5rem 0; }
+  .key { font-family: ui-monospace, monospace; font-size: .85rem; overflow-wrap: anywhere; flex: 1; min-width: 0; }
+  .dim { color: var(--dim); font-size: .9rem; }
+  ul { list-style: none; padding: 0; margin: 1rem 0; }
+  li { display: flex; gap: .5rem; align-items: center; border-top: 1px solid var(--line); padding: .4rem 0; }
+  #status { min-height: 1.5em; overflow-wrap: anywhere; }
+  #status.error { color: var(--bad); }
+  #status.ok { color: var(--good); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Hidden Relay Access Manager</h1>
+<noscript>This page needs JavaScript.</noscript>
+<p id="status" role="status"></p>
+
+<fieldset id="ui">
+  <section>
+    <h2>Account</h2>
+    <form id="login-form">
+      <input id="nsec" type="password" placeholder="nsec1..." aria-label="nsec" autocomplete="off" required>
+      <button>Log in</button>
+      <p class="dim">The nsec is stored unencrypted in this browser until you log out. Do not use a shared computer.</p>
+    </form>
+    <div id="account" class="row" hidden>
+      <span id="npub" class="key"></span>
+      <button id="logout" type="button">Log out</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hidden relay</h2>
+    <form id="relay-form">
+      <input id="nrv" placeholder="nrv1..." aria-label="Hidden relay address" autocomplete="off" spellcheck="false" required>
+      <button>Store</button>
+    </form>
+    <div id="relay-info" class="dim" hidden>
+      <p>Public key: <span id="relay-pubkey" class="key"></span></p>
+      <p>Reached through: <span id="relay-urls" class="key"></span></p>
+    </div>
+  </section>
+
+  <section id="follows" hidden>
+    <h2>Follow list (kind 3)</h2>
+    <div class="row">
+      <button id="sync" type="button">Sync</button>
+      <button id="save" type="button">Save</button>
+      <span id="list-info" class="dim"></span>
+    </div>
+    <ul id="list"></ul>
+    <form id="add-form">
+      <input id="add" placeholder="npub1..." aria-label="npub to add" autocomplete="off" spellcheck="false" required>
+      <button>Add</button>
+    </form>
+  </section>
+</fieldset>
+
+<!-- Classic scripts on purpose: ES modules do not load from file:// -->
+<script src="vendor/nostr-tools-2.27.0.js"></script>
+<script src="rpc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
